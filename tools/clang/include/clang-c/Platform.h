@@ -27,7 +27,7 @@ extern "C" {
     #define CINDEX_LINKAGE __declspec(dllimport)
   #endif
 #else
-  #define CINDEX_LINKAGE
+  #define CINDEX_LINKAGE __attribute__((visibility("default")))
 #endif
 
 #endif

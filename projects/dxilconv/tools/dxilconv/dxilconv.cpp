@@ -112,11 +112,11 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD Reason, LPVOID) {
     EventRegisterMicrosoft_Windows_DxcRuntime_API();
 
     DxcRuntimeEtw_DxcRuntimeInitialization_Start();
-    HRESULT hr = InitMaybeFail();
+    /*HRESULT hr = InitMaybeFail();
     if (FAILED(hr)) {
       DxcRuntimeEtw_DxcRuntimeInitialization_Stop(hr);
       return FALSE;
-    }
+    }*/
 
     DxcRuntimeEtw_DxcRuntimeInitialization_Stop(S_OK);
   } else if (Reason == DLL_PROCESS_DETACH) {
@@ -135,3 +135,10 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD Reason, LPVOID) {
 
   return TRUE;
 }
+
+#pragma init_seg( compiler )
+static struct alloc_initer {
+  alloc_initer() {
+    InitMaybeFail();
+  }
+} s_initer;

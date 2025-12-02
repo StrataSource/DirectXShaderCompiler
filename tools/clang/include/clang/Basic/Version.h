@@ -83,7 +83,7 @@ namespace clang {
   // HLSL Change Starts
 #ifdef SUPPORT_QUERY_GIT_COMMIT_INFO
   /// \brief Returns the number of Git commits in current branch.
-  uint32_t getGitCommitCount();
+  unsigned int getGitCommitCount();
   /// \brief Returns the hash of the current Git commit.
   const char *getGitCommitHash();
 #endif // SUPPORT_QUERY_GIT_COMMIT_INFO

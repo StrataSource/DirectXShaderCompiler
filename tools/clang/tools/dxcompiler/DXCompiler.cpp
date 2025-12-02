@@ -79,9 +79,10 @@ Cleanup:
       DxcClearThreadMalloc();
       DxcCleanupThreadMalloc();
     }
-  } else {
-    DxcClearThreadMalloc();
   }
+  /*else {
+    DxcClearThreadMalloc();
+  }*/
   return hr;
 }
 #if defined(LLVM_ON_UNIX)
@@ -101,9 +102,9 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD Reason, LPVOID reserved) {
   if (Reason == DLL_PROCESS_ATTACH) {
     EventRegisterMicrosoft_Windows_DXCompiler_API();
     DxcEtw_DXCompilerInitialization_Start();
-    HRESULT hr = InitMaybeFail();
-    DxcEtw_DXCompilerInitialization_Stop(hr);
-    result = SUCCEEDED(hr) ? TRUE : FALSE;
+    //HRESULT hr = InitMaybeFail();
+    DxcEtw_DXCompilerInitialization_Stop(S_OK);
+    result = TRUE;
   } else if (Reason == DLL_PROCESS_DETACH) {
     DxcEtw_DXCompilerShutdown_Start();
     DxcSetThreadMallocToDefault();
@@ -124,4 +125,9 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD Reason, LPVOID reserved) {
 
   return result;
 }
+
+#pragma init_seg(compiler)
+static struct alloc_initer {
+  alloc_initer() { InitMaybeFail(); }
+} s_initer;
 #endif // LLVM_ON_UNIX

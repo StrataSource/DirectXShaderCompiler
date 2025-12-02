@@ -9,6 +9,8 @@
 //                                                                           //
 ///////////////////////////////////////////////////////////////////////////////
 
+#if 0
+
 #include "clang/AST/ASTConsumer.h"
 #include "clang/AST/ASTContext.h"
 #include "clang/AST/RecursiveASTVisitor.h"
@@ -46,7 +48,19 @@
 
 // From dxcutil.h
 namespace dxcutil {
-bool IsAbsoluteOrCurDirRelative(const llvm::Twine &T);
+bool IsAbsoluteOrCurDirRelative(const llvm::Twine &T) {
+  if (llvm::sys::path::is_absolute(T)) {
+    return true;
+  }
+  if (T.isSingleStringRef()) {
+    StringRef r = T.getSingleStringRef();
+    if (r.size() < 2) return false;
+    const char *pData = r.data();
+    return pData[0] == '.' && (pData[1] == '\\' || pData[1] == '/');
+  }
+  DXASSERT(false, "twine kind not supported");
+  return false;
+}
 } // namespace dxcutil
 
 #define CP_UTF16 1200
@@ -1816,3 +1830,4 @@ HRESULT CreateDxcRewriter(REFIID riid, LPVOID *ppv) {
   IFROOM(isense.p);
   return isense.p->QueryInterface(riid, ppv);
 }
+#endif

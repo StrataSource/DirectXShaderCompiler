@@ -31,10 +31,10 @@ endif( NOT MSVC )
 set(HLSL_IGNORE_SOURCES DynamicLibrary.cpp PluginLoader.cpp)
 
 # HLSL Change Begin - Add implicit filesystem when tests are enabled
-if (LLVM_INCLUDE_TESTS)
+# if (LLVM_INCLUDE_TESTS)
   set_source_files_properties(Path.cpp
     PROPERTIES COMPILE_DEFINITIONS "MS_IMPLICIT_DISK_FILESYSTEM")
-endif()
+# endif()
 # HLSL Change End
 
 add_llvm_library(LLVMSupport

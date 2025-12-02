@@ -1,12 +1,9 @@
 set(LLVM_OPTIONAL_SOURCES ARCMigrate.cpp) # HLSL Change - ignore file
 
 if (WIN32)
-set (HLSL_IGNORE_SOURCES
-  BuildSystem.cpp
-  )
-
 set(SOURCES
 #  ARCMigrate.cpp # HLSL Change - remove ARCMigrate
+  BuildSystem.cpp
   CIndex.cpp
   CIndexCXX.cpp
   CIndexCodeCompletion.cpp
@@ -123,14 +120,14 @@ endif()
 
 # HLSL Change Starts
 # Add a definition for the link type.
-add_definitions(-DCINDEX_LINKAGE=)
-add_definitions(-DLIBCLANG_CC=)
-set(ENABLE_STATIC STATIC)
+# add_definitions(-DCINDEX_LINKAGE=)
+# add_definitions(-DLIBCLANG_CC=)
+# set(ENABLE_STATIC STATIC)
 # HLSL Change Ends
 
-if( 0 AND LLVM_ENABLE_PIC ) # HLSL Change - disable DLL, we only use the static lib
-  set(ENABLE_SHARED SHARED)
-endif()
+# if( 0 AND LLVM_ENABLE_PIC ) # HLSL Change - disable DLL, we only use the static lib
+set(ENABLE_SHARED SHARED)
+# endif()
 
 if((NOT LLVM_ENABLE_PIC OR LIBCLANG_BUILD_STATIC) AND NOT WIN32)
   set(ENABLE_STATIC STATIC)
@@ -142,7 +139,7 @@ else()
   set(output_name "clang")
 endif()
 
-if(1) # HLSL Change don't build the static target like this
+# if(1) # HLSL Change don't build the static target like this
 add_clang_library(libclang ${ENABLE_SHARED} ${ENABLE_STATIC}
   OUTPUT_NAME ${output_name}
   ${SOURCES}
@@ -175,7 +172,7 @@ if(ENABLE_SHARED)
                  LINK_FLAGS ${LIBCLANG_LINK_FLAGS})
   endif()
 endif()
-endif() # HLSL Change
+# endif() # HLSL Change
 
 add_dependencies(libclang TablegenHLSLOptions)  # HLSL Change
 

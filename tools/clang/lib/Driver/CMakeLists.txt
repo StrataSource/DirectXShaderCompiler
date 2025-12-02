@@ -3,11 +3,12 @@ set(LLVM_LINK_COMPONENTS
   Support
   )
 
-set(HLSL_IGNORE_SOURCES
+add_clang_library(clangDriver
   Action.cpp
   Compilation.cpp
   CrossWindowsToolChain.cpp
   Driver.cpp
+  DriverOptions.cpp
   Job.cpp
   MinGWToolChain.cpp
   Multilib.cpp
@@ -19,10 +20,6 @@ set(HLSL_IGNORE_SOURCES
   ToolChains.cpp
   Tools.cpp
   Types.cpp
-  )
-
-add_clang_library(clangDriver
-  DriverOptions.cpp
 
   DEPENDS
   ClangDriverOptions
