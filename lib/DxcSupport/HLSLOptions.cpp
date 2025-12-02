@@ -760,7 +760,7 @@ int ReadDxcOpts(const OptTable *optionTable, unsigned flagsToInclude,
   }
 
   if (opts.TargetProfile.empty() || Major < 6 || (Major == 6 && Minor < 2)) {
-    if (!opts.FloatDenormalMode.empty()) {
+    if (!Args.hasFlag(OPT_spirv, OPT_INVALID, false) && !opts.FloatDenormalMode.empty()) {
       errors << "denorm option is only allowed for shader model 6.2 and above.";
       return 1;
     }

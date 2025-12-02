@@ -5593,8 +5593,8 @@ static bool IsHLSLBuiltInType(IdentifierInfo* ii, const LangOptions &langOpts)
 
   // Vectors and matrices can be parsed with internal lookup tables.
   hlsl::HLSLScalarType scalarType;
-  int count;
-  return hlsl::TryParseAny(ii->getNameStart(), ii->getLength(), &scalarType, &count, &count, langOpts);
+  int count1, count2;
+  return hlsl::TryParseAny(ii->getNameStart(), ii->getLength(), &scalarType, &count1, &count2, langOpts);
 }
 // HLSL Change Ends
 

@@ -452,7 +452,8 @@ function(llvm_add_library name)
     # HLSL Change Begin - Don't generate so versioned files.
     set_target_properties(${name}
       PROPERTIES
-      SOVERSION ${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}
+      #SOVERSION ${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}
+      NO_SONAME 1
       VERSION ${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}${LLVM_VERSION_SUFFIX}
       NO_SONAME On)
     if (APPLE)
